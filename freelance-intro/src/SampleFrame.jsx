@@ -21,6 +21,16 @@ function useRatio(last) {
   return ratio
 }
 
+// 틀 안의 색은 스킬 기본 회색 대신 이 페이지의 색(--surface, --line)을 그대로 쓰도록 맞춰요.
+const TOKENS = {
+  '--ss-canvas': 'var(--surface)',
+  '--ss-chrome': 'var(--surface)',
+  '--ss-surface': 'var(--surface)',
+  '--ss-line': 'var(--line)',
+  '--ss-shadow-window': 'none',
+  '--ss-radius-window': '0px',
+}
+
 // fill: 부모가 정해 준 폭·높이를 그대로 채워요 (첫 화면 틀). 아니면 ratio로 높이를 정해요 (작업 샘플 칸).
 export default function SampleFrame({ label, last = false, fill = false }) {
   const ref = useRef(null)
@@ -39,7 +49,7 @@ export default function SampleFrame({ label, last = false, fill = false }) {
   }, [fill, ratio])
   return (
     <div ref={ref} className={`sample-frame${fill ? ' sample-frame--fill' : ''}`} role="img" aria-label={label}>
-      <Stage width={box.w} height={box.h} specimen>
+      <Stage width={box.w} height={box.h} specimen tokens={TOKENS}>
         {() => (
           <Window lights="grey" style={{ width: box.w, height: box.h }}>
             <div className="sample-slot">{label}</div>

@@ -136,7 +136,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--action); outlin
 /* Stageshow 창 틀 안의 자리 (kit의 --ss-* 색은 .ss-stage 안에서만 쓰여요) */
 .sample-frame { width: 100%; }
 .sample-frame--fill { height: 100%; }
-.sample-frame .ss-window { border-radius: var(--r-md); }
+/* 창 틀의 점(●)도 페이지의 구분선 색으로 */
+.sample-frame .ss-window[data-lights="grey"] .ss-window__dot { background: var(--line); }
 .hero__frame .sample-frame { border: 1px solid var(--edge); border-radius: var(--r-md); overflow: hidden; }
 .sample-slot { display: grid; place-items: center; height: 100%; padding: 24px; text-align: center; color: var(--muted); font: 500 16px/1.4 var(--font); }
 @media (max-width: 1023px) {
