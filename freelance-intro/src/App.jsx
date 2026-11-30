@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { NAME, EMAIL, DURATION, REVISIONS, SERVICES, SAMPLES, MAILTO } from './config.js'
+import SampleFrame from './SampleFrame.jsx'
 
 const LINKS = [
   { href: '#services', label: '하는 일' },
@@ -63,28 +64,34 @@ function Hero() {
   return (
     <section className="section hero" id="top" style={{ '--h': 1 }}>
       <div className="wrap hero__wrap">
-        <div className="hero__text">
-          <h1>소상공인과 개인을 위한 홈페이지 제작</h1>
-          <p className="lead">
-            필요한 홈페이지를 기획부터 공개까지 만들어 드려요. 어떤 홈페이지가 필요한지 알려 주시면 진행 방법을 안내해 드려요.
-          </p>
-          <div className="btn-row">
-            <a className="btn btn--primary" href={MAILTO}>
-              {CTA}
-            </a>
-            <a className="btn btn--secondary" href="#process">
-              진행 과정 보기
-            </a>
+        <div className="hero__left">
+          <div className="hero__text">
+            <h1>소상공인과 개인을 위한 홈페이지 제작</h1>
+            <p className="lead">
+              필요한 홈페이지를 기획부터 공개까지 만들어 드려요. 어떤 홈페이지가 필요한지 알려 주시면 진행 방법을 안내해 드려요.
+            </p>
+            <div className="btn-row">
+              <a className="btn btn--primary" href={MAILTO}>
+                {CTA}
+              </a>
+              <a className="btn btn--secondary" href="#process">
+                진행 과정 보기
+              </a>
+            </div>
           </div>
+          <ul className="facts" aria-label="만들어 드리는 홈페이지 4가지">
+            {SERVICES.map((s, i) => (
+              <li key={s.name}>
+                <span className="facts__n">0{i + 1}</span>
+                <span>{s.name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="facts" aria-label="만들어 드리는 홈페이지 4가지">
-          {SERVICES.map((s, i) => (
-            <li key={s.name}>
-              <span className="facts__n">0{i + 1}</span>
-              <span>{s.name}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="hero__frame">
+          {/* 대표 작업 샘플 자리. 이미지가 생기면 SampleFrame 안에 <img>를 넣어요 */}
+          <SampleFrame fill label="[대표 작업 샘플 준비 중]" />
+        </div>
       </div>
     </section>
   )
@@ -147,16 +154,11 @@ function Samples() {
       <div className="wrap">
         <h2>작업 샘플</h2>
         <div className="samples">
-          {SAMPLES.map((t) => (
-            <figure className="sample" key={t} role="img" aria-label={t}>
-              {/* 실제 작업 화면 이미지가 생기면 이 안의 .sample__body 대신 <img>를 넣어 주세요 (비율 4:5) */}
-              <div className="sample__bar" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="sample__body">{t}</div>
-            </figure>
+          {SAMPLES.map((t, i) => (
+            <div className="sample" key={t}>
+              {/* 실제 작업 화면 이미지가 생기면 SampleFrame 안에 <img>를 넣어 주세요 */}
+              <SampleFrame label={t} last={i === SAMPLES.length - 1} />
+            </div>
           ))}
         </div>
       </div>
