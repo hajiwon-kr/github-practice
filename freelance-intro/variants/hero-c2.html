@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- 시안 C2 (C를 더 과감하게): 화면 전체를 노랑으로 칠하고, 오른쪽에 검정 세로 띠로 4종류를 쌓음.
+     글꼴 Gasoek One(측정한 한글 글꼴 중 가장 두꺼움) + Gothic A1(본문). 두꺼운 테두리와 딱딱한 그림자.
+     시안 전용 파일입니다. 실제 페이지(index.html)에는 영향이 없어요. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>첫 화면 시안 C2</title>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Gothic+A1:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --yellow:#ffd21f; --ink:#111111; --paper:#ffffff; }
+  *,*::before,*::after { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { background:var(--yellow); color:var(--ink); font:500 16px/1.6 'Gothic A1',sans-serif; word-break:keep-all; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { width:min(100% - 160px,1280px); margin-inline:auto; }
+  header { height:72px; border-bottom:4px solid var(--ink); }
+  header .wrap { height:100%; display:flex; align-items:center; gap:32px; }
+  .brand { font:400 26px 'Gasoek One',sans-serif; margin-right:auto; }
+  .nav a { font-weight:700; font-size:15px; margin-right:20px; }
+  .cta { display:inline-flex; align-items:center; height:44px; padding:0 22px; background:var(--ink); color:var(--yellow); font-weight:700; font-size:15px; }
+  .hero { position:relative; height:calc(100svh - 72px); }
+  .hero .wrap { height:100%; display:grid; grid-template-columns:repeat(12,1fr); gap:24px; padding:40px 0 48px; }
+  .left { grid-column:1 / span 8; display:flex; flex-direction:column; justify-content:space-between; position:relative; z-index:1; }
+  h1 { margin:0; font:400 min(9.6vw,16.2svh)/1.16 'Gasoek One',sans-serif; letter-spacing:-.015em; }
+  h1 mark { display:inline-block; line-height:1.02; background:var(--ink); color:var(--yellow); padding:.06em .1em .02em; margin-left:-.1em; }
+  .lead { margin:0 0 24px; max-width:30em; font-size:19px; font-weight:700; }
+  .btns { display:flex; gap:16px; }
+  .btn { display:inline-flex; align-items:center; height:58px; padding:0 30px; font-weight:700; font-size:17px; border:4px solid var(--ink); }
+  .btn.p { background:var(--ink); color:var(--yellow); box-shadow:6px 6px 0 var(--paper); }
+  .btn.s { background:var(--paper); box-shadow:6px 6px 0 var(--ink); }
+  /* 오른쪽 검정 세로 띠: 화면 오른쪽 끝까지 */
+  .band { position:absolute; top:0; bottom:0; right:0; left:calc(50% + 280px); background:var(--ink); color:var(--paper); display:flex; flex-direction:column; margin:0; padding:0; list-style:none; }
+  .band li { flex:1; display:flex; align-items:center; gap:20px; padding:0 max(80px,calc((100vw - 1280px)/2)) 0 36px; border-bottom:2px solid rgba(255,255,255,.35); font:400 32px/1.2 'Gasoek One',sans-serif; letter-spacing:-.02em; }
+  .band li:last-child { border-bottom:0; }
+  .band b { font:400 56px 'Gasoek One',sans-serif; color:transparent; -webkit-text-stroke:2px var(--yellow); min-width:2.1ch; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">[이름]</a>
+  <nav class="nav"><a href="#">하는 일</a><a href="#">진행 과정</a><a href="#">작업 샘플</a></nav>
+  <a class="cta" href="mailto:">제작 문의하기</a>
+</div></header>
+<main class="hero">
+  <div class="wrap">
+    <div class="left">
+      <h1>소상공인과<br />개인을 위한<br /><mark>홈페이지</mark> 제작</h1>
+      <div>
+        <p class="lead">필요한 홈페이지를 기획부터 공개까지 만들어 드려요. 어떤 홈페이지가 필요한지 알려 주시면 진행 방법을 안내해 드려요.</p>
+        <div class="btns"><a class="btn p" href="mailto:">제작 문의하기</a><a class="btn s" href="#">진행 과정 보기</a></div>
+      </div>
+    </div>
+  </div>
+  <ul class="band" aria-label="만들어 드리는 홈페이지 4가지">
+    <li><b>01</b>한 페이지 소개 홈페이지</li>
+    <li><b>02</b>소상공인 가게 홈페이지</li>
+    <li><b>03</b>포트폴리오 홈페이지</li>
+    <li><b>04</b>이벤트·광고용 랜딩페이지</li>
+  </ul>
+</main>
+</body>
+</html>
