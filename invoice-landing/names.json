@@ -1,0 +1,10 @@
+{
+  "name": "입금이",
+  "note": "가상의 서비스 이름. 실제 서비스가 아님.",
+  "searched": true,
+  "queries": [
+    { "q": "입금이 프리랜서 청구서 서비스", "result": "상위 10개 결과에 같은 이름의 서비스 없음" },
+    { "q": "입금이 invoice app freelancer", "result": "상위 결과에 같은 이름의 앱 없음" }
+  ],
+  "domainChecked": false
+}
