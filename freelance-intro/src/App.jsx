@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NAME, EMAIL, DURATION, REVISIONS, SERVICES, SAMPLES, MAILTO } from './config.js'
 import SampleFrame from './SampleFrame.jsx'
+import HeroMock from './HeroMock.jsx'
 
 const LINKS = [
   { href: '#services', label: '하는 일' },
@@ -89,8 +90,9 @@ function Hero() {
           </ul>
         </div>
         <div className="hero__frame">
-          {/* 대표 작업 샘플 자리. 이미지가 생기면 SampleFrame 안에 <img>를 넣어요 */}
-          <SampleFrame fill label="[대표 작업 샘플 준비 중]" />
+          {/* Stageshow로 그린 가짜 화면. 실제 대표 작업 이미지가 생기면 HeroMock 자리에 <img>를 넣어요 */}
+          <HeroMock label="[대표 작업 샘플 준비 중] 예시 가게 홈페이지 화면(예시)" />
+          <p className="hero__note">예시 화면</p>
         </div>
       </div>
     </section>

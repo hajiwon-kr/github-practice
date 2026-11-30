@@ -92,7 +92,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--action); outlin
 .hero { padding-bottom: var(--s-8); }
 .hero__wrap { height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
 .hero__left { grid-column: 1 / span 6; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); min-width: 0; }
-.hero__frame { grid-column: 7 / span 6; min-height: 0; }
+.hero__frame { grid-column: 7 / span 6; min-height: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.hero__note { margin: 0; font-size: 13px; color: var(--muted); }
 .hero__text { max-width: 54em; }
 .hero h1 { max-width: 14em; margin-bottom: var(--s-5); text-wrap: balance; }
 .lead { font-size: var(--t-lead); line-height: 1.55; margin-bottom: var(--s-6); max-width: 34em; }
@@ -138,7 +139,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--action); outlin
 .sample-frame--fill { height: 100%; }
 /* 창 틀의 점(●)도 페이지의 구분선 색으로 */
 .sample-frame .ss-window[data-lights="grey"] .ss-window__dot { background: var(--line); }
-.hero__frame .sample-frame { border: 1px solid var(--edge); border-radius: var(--r-md); overflow: hidden; }
+/* 첫 화면의 가짜 화면(Stageshow). 틀 테두리가 곧 잘리는 선이에요 */
+.hero-mock { flex: 1; min-height: 0; border: 1px solid var(--edge); border-radius: var(--r-md); overflow: hidden; }
+.hero-mock .ss-window { box-shadow: var(--ss-shadow-hero); }
+.hero-mock .ss-window__body { background: var(--ss-surface); }
+.hm-page { width: 100%; }
+.hm-nav { display: flex; align-items: center; gap: 12px; height: 48px; width: var(--vis); padding: 0 24px; }
+.hm-name { font-size: 14px; font-weight: 500; color: var(--ss-text-strong); margin-right: auto; }
+.hm-links { display: flex; align-items: center; gap: 12px; }
+.hm-photo { margin: 0 0 16px 24px; border-radius: 8px 0 0 8px; background: var(--ss-fill); }
+.hm-h { display: block; margin: 0 0 4px 24px; font-size: 13px; font-weight: 500; color: var(--ss-text-strong); }
+.hm-list { width: var(--vis); padding: 0 24px; margin-bottom: 16px; }
+.hm-row { height: 52px; align-content: center; border-bottom: 1px solid var(--ss-line); border-radius: 0; }
+.hm-rt { font-size: 13px; font-weight: 500; color: var(--ss-text-strong); }
+.hero-mock .ss-window__url { font-size: 12px; }
+.hm-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: var(--vis); padding: 0 24px; }
+.hm-block { display: grid; align-content: start; gap: 8px; min-height: 88px; }
+.hm-block .hm-h { margin-left: 0; }
+.hm-more { display: grid; gap: 8px; padding: 20px 24px; }
+
 .sample-slot { display: grid; place-items: center; height: 100%; padding: 24px; text-align: center; color: var(--muted); font: 500 16px/1.4 var(--font); }
 @media (max-width: 1023px) {
   #samples { --h: 2 !important; }
