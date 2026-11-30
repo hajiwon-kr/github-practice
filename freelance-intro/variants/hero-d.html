@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- 시안 D: 차분한 잡지 표지. 밝은 청회색 바탕 + 세리프(Hahmlet 600), 위에 4종류 가로 목차, 큰 제목은 왼쪽 아래.
+     강한 색(주황)은 '제작 문의하기' 버튼 한 곳에만 씀. 시안 전용 파일입니다. 실제 페이지(index.html)에는 영향이 없어요. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>첫 화면 시안 D</title>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#e6ecee; --ink:#10222b; --muted:#465a64; --accent:#c2410c; --line:rgba(16,34,43,.4); }
+  *,*::before,*::after { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { background:var(--bg); color:var(--ink); font:400 17px/1.65 'Gowun Batang',serif; word-break:keep-all; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { width:min(100% - 160px,1280px); margin-inline:auto; }
+  header { height:72px; }
+  header .wrap { height:100%; display:flex; align-items:center; gap:36px; }
+  .brand { font:600 22px 'Hahmlet',serif; margin-right:auto; }
+  .nav a { font-size:16px; margin-right:28px; }
+  .cta { font-weight:700; font-size:16px; padding-bottom:2px; border-bottom:1.5px solid var(--ink); }
+  .hero { height:calc(100svh - 72px); display:flex; flex-direction:column; padding:8px 0 48px; }
+  /* 위: 4종류 가로 목차 */
+  .index { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin:0; padding:20px 0 0; border-top:1.5px solid var(--ink); }
+  .index li { list-style:none; font-weight:700; font-size:19px; line-height:1.4; }
+  .index b { display:block; margin-bottom:6px; font-weight:400; font-size:14px; color:var(--muted); }
+  .main { flex:1; display:flex; flex-direction:column; justify-content:flex-end; }
+  /* 제목: 폭은 11.1vw(여백선 안), 높이는 화면에 맞춰 줄어요 */
+  h1 { margin:0; font:600 min(11.1vw, calc((100svh - 384px) / 2.24))/1.12 'Hahmlet',serif; letter-spacing:-.015em; white-space:nowrap; }
+  .row { display:grid; grid-template-columns:repeat(12,1fr); gap:24px; align-items:end; margin-top:36px; }
+  .lead { grid-column:1 / span 6; margin:0; font-size:20px; line-height:1.6; color:var(--muted); }
+  .btns { grid-column:8 / span 5; display:flex; gap:12px; justify-content:flex-end; }
+  .btn { display:inline-flex; align-items:center; height:54px; padding:0 30px; border-radius:999px; font-weight:700; font-size:17px; }
+  .btn.p { background:var(--accent); color:#fff; }
+  .btn.s { border:1.5px solid var(--ink); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">[이름]</a>
+  <nav class="nav"><a href="#">하는 일</a><a href="#">진행 과정</a><a href="#">작업 샘플</a></nav>
+  <a class="cta" href="mailto:">제작 문의하기</a>
+</div></header>
+<main class="wrap hero">
+  <ul class="index" aria-label="만들어 드리는 홈페이지 4가지">
+    <li><b>01</b>한 페이지 소개 홈페이지</li>
+    <li><b>02</b>소상공인 가게 홈페이지</li>
+    <li><b>03</b>포트폴리오 홈페이지</li>
+    <li><b>04</b>이벤트·광고용 랜딩페이지</li>
+  </ul>
+  <div class="main">
+    <h1>소상공인과 개인을<br />위한 홈페이지 제작</h1>
+    <div class="row">
+      <p class="lead">필요한 홈페이지를 기획부터 공개까지 만들어 드려요. 어떤 홈페이지가 필요한지 알려 주시면 진행 방법을 안내해 드려요.</p>
+      <div class="btns"><a class="btn s" href="#">진행 과정 보기</a><a class="btn p" href="mailto:">제작 문의하기</a></div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

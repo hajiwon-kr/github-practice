@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- 시안 C3 (C를 다듬은 버전): 배치·구성은 C 그대로(왼쪽 큰 제목 + 오른쪽 2x2).
+     글꼴 Black Han Sans(C와 같음). 강한 색(노랑)은 '홈페이지' 강조 한 곳에만 씀. 윤곽선·그림자 장식 없음.
+     시안 전용 파일입니다. 실제 페이지(index.html)에는 영향이 없어요. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>첫 화면 시안 C3</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#ffffff; --ink:#111111; --muted:#4a4a4a; --accent:#ffd23f; --tile:#f3f2ee; }
+  *,*::before,*::after { box-sizing:border-box; }
+  html,body { margin:0; }
+  body { background:var(--bg); color:var(--ink); font:400 16px/1.6 'Gothic A1',sans-serif; word-break:keep-all; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { width:min(100% - 160px,1280px); margin-inline:auto; }
+  header { height:72px; background:var(--ink); color:#fff; }
+  header .wrap { height:100%; display:flex; align-items:center; gap:32px; }
+  .brand { font:400 24px 'Black Han Sans',sans-serif; margin-right:auto; }
+  .nav a { font-weight:500; font-size:15px; margin-right:8px; padding:6px 12px; }
+  .cta { display:inline-flex; align-items:center; height:44px; padding:0 22px; border:1.5px solid #fff; color:#fff; font-weight:700; font-size:15px; }
+  .hero { height:calc(100svh - 72px); display:grid; grid-template-columns:repeat(12,1fr); gap:24px; padding:48px 0 56px; }
+  .left { grid-column:1 / span 7; display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+  /* 제목: 왼쪽 열(7칸) 안에서 가장 큰 크기. 가로는 9.3vw, 세로는 화면 높이에 맞춰 줄어요 */
+  h1 { margin:0; font:400 min(9.3vw, calc((100svh - 348px) / 3.3))/1.1 'Black Han Sans',sans-serif; letter-spacing:-.015em; white-space:nowrap; }
+  h1 mark { background:var(--accent); color:var(--ink); padding:0 .06em; }
+  .lead { margin:28px 0 28px; max-width:31em; font-size:19px; font-weight:500; color:var(--muted); }
+  .btns { display:flex; gap:12px; }
+  .btn { display:inline-flex; align-items:center; height:56px; padding:0 30px; font-weight:700; font-size:17px; }
+  .btn.p { background:var(--ink); color:#fff; }
+  .btn.s { border:1.5px solid var(--ink); }
+  .tiles { grid-column:8 / span 5; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:12px; margin:0; padding:0; }
+  .tiles li { list-style:none; display:flex; flex-direction:column; justify-content:space-between; padding:20px; background:var(--tile); border:1.5px solid var(--ink); font:400 25px/1.25 'Black Han Sans',sans-serif; }
+  .tiles li b { font:700 14px 'Gothic A1',sans-serif; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">[이름]</a>
+  <nav class="nav"><a href="#">하는 일</a><a href="#">진행 과정</a><a href="#">작업 샘플</a></nav>
+  <a class="cta" href="mailto:">제작 문의하기</a>
+</div></header>
+<main class="wrap hero">
+  <div class="left">
+    <h1>소상공인과<br />개인을 위한<br /><mark>홈페이지</mark> 제작</h1>
+    <div>
+      <p class="lead">필요한 홈페이지를 기획부터 공개까지 만들어 드려요. 어떤 홈페이지가 필요한지 알려 주시면 진행 방법을 안내해 드려요.</p>
+      <div class="btns"><a class="btn p" href="mailto:">제작 문의하기</a><a class="btn s" href="#">진행 과정 보기</a></div>
+    </div>
+  </div>
+  <ul class="tiles" aria-label="만들어 드리는 홈페이지 4가지">
+    <li><b>01</b>한 페이지 소개 홈페이지</li>
+    <li><b>02</b>소상공인 가게 홈페이지</li>
+    <li><b>03</b>포트폴리오 홈페이지</li>
+    <li><b>04</b>이벤트·광고용 랜딩페이지</li>
+  </ul>
+</main>
+</body>
+</html>
