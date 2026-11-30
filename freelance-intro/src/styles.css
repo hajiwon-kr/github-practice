@@ -1,13 +1,14 @@
 /* 디자인 스킬 규칙(서비스형 페이지): 평평한 배경, 효과 없음, 제목 굵기 400.
    팔레트 stone-blueprint, 글자체 Hanken Grotesk + Noto Sans KR(한글), 모서리 soft, 버튼 tonal, 마크 ring, 히어로 statement, 푸터 dark */
 :root {
-  --bg: #dfdedb;
-  --surface: #d3d2ce;
+  --bg: #f4f3f0;
+  --surface: #e2e1dc;
   --ink: #26251e;
   --muted: #55534b;
   --accent: #2456d6;
   --accent-ink: #ffffff;
-  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --line: color-mix(in srgb, var(--ink) 28%, transparent); /* 구분선 */
+  --edge: color-mix(in srgb, var(--ink) 55%, transparent); /* 틀·버튼 테두리 (면 위에서 3:1 이상) */
   --action: var(--accent);
 
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
@@ -80,8 +81,8 @@ h3 { font-size: var(--t-h3); line-height: 1.35; letter-spacing: -0.02em; font-we
 .btn:active { transform: translateY(0) scale(.98); }
 .btn--primary { background: var(--accent); color: var(--accent-ink); }
 .btn--primary:hover { background: color-mix(in srgb, var(--accent) 86%, black); }
-.btn--secondary { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
-.btn--secondary:hover { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.btn--secondary { background: transparent; color: var(--ink); border: 1px solid var(--edge); }
+.btn--secondary:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .btn--xl { height: 88px; width: 100%; font-size: 32px; letter-spacing: -0.02em; }
 .btn-row { display: flex; gap: var(--s-3); flex-wrap: wrap; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
@@ -122,7 +123,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--action); outlin
 
 /* ---------- 작업 샘플 (같은 비율 4:5, 세 칸) ---------- */
 .samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.sample { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-md); overflow: hidden; background: var(--surface); border: 1px solid var(--line); aspect-ratio: 4 / 5; transition: transform .2s ease; }
+.sample { display: grid; grid-template-rows: auto 1fr; border-radius: var(--r-md); overflow: hidden; background: var(--surface); border: 1px solid var(--edge); aspect-ratio: 4 / 5; transition: transform .2s ease; }
 .sample:hover { transform: translateY(-2px); }
 .sample__bar { display: flex; gap: 6px; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
 .sample__bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
