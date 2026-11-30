@@ -33,7 +33,7 @@ export default function HeroMock({ label }) {
 
   return (
     <div ref={ref} className="hero-mock" role="img" aria-label={label}>
-      <Stage width={w} height={h} specimen palette="mono" tokens={TOKENS}>
+      <Stage width={w} height={h} palette="mono" tokens={TOKENS}>
         {() => (
           <Window
             url="example.com"
